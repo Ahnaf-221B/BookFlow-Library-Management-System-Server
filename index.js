@@ -24,9 +24,17 @@ const client = new MongoClient(uri, {
 async function run() {
 	try {
 
+		await client.connect();
         const booksCollection = client.db('library-management').collection('books')
 		
-		await client.connect();
+		app.post("/books", async (req, res) => {
+			const newBook = req.body;
+			console.log(newBook);
+			const result = await booksCollection.insertOne(newBook);
+			res.send(result);
+		});
+
+		
 	
 		await client.db("admin").command({ ping: 1 });
 		console.log(
