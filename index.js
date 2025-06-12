@@ -27,6 +27,12 @@ async function run() {
 		await client.connect();
         const booksCollection = client.db('library-management').collection('books')
 		
+		app.get("/books/category/:category", async (req, res) => {
+			const category = req.params.category;
+			const result = await booksCollection.find({ category }).toArray();
+			res.send(result);
+		});
+		
 		app.post("/books", async (req, res) => {
 			const newBook = req.body;
 			console.log(newBook);
