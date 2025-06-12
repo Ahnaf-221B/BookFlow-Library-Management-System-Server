@@ -27,6 +27,18 @@ async function run() {
 		await client.connect();
         const booksCollection = client.db('library-management').collection('books')
 		
+		app.get("/books", async (req, res) => {
+			const cursor = booksCollection.find();
+			const result = await cursor.toArray();
+			res.send(result);
+		});
+
+		app.get("/books/:id", async (req, res) => {
+			const id = req.params.id;
+			const query = { _id: new ObjectId(id) };
+			const book = await booksCollection.findOne(query);
+			res.send(book);
+		});
 		app.get("/books/category/:category", async (req, res) => {
 			const category = req.params.category;
 			const result = await booksCollection.find({ category }).toArray();
