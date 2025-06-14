@@ -52,6 +52,49 @@ async function run() {
 			res.send(result);
 		});
 
+		app.put("/books/:id", async (req, res) => {
+			const id = req.params.id;
+			const updatedData = req.body;
+
+			const filter = { _id: new ObjectId(id) };
+			const updateDoc = {
+				$set: {
+					title: updatedData.title,
+					author: updatedData.author,
+					image: updatedData.image,
+					category: updatedData.category,
+					rating: parseInt(updatedData.rating),
+				},
+			};
+
+			const result = await booksCollection.updateOne(filter, updateDoc);
+
+			if (result.modifiedCount > 0) {
+				const updatedBook = await booksCollection.findOne(filter);
+				res.send(updatedBook);
+			} else {
+				res.status(404).send({ message: "Book not updated or not found" });
+			}
+		});
+
+		// app.patch("/books/:id", async (req, res) => {
+		// 	const { id } = req.params;
+		// 	const { quantity } = req.body;
+		// 	if (quantity < 0)
+		// 		return res.status(400).send("Quantity cannot be negative");
+		// 	const result = await booksCollection.updateOne(
+		// 		{ _id: new ObjectId(id) },
+		// 		{ $set: { quantity } }
+		// 	);
+		// 	res.send(result);
+		// });
+		
+		// app.post("/borrowedBooks", async (req, res) => {
+		// 	const borrowData = req.body; // expect bookId, userId, name, email, returnDate, title, author, image
+		// 	const result = await booksCollection.insertOne(borrowData);
+		// 	res.send(result);
+		// });
+
 		
 	
 		await client.db("admin").command({ ping: 1 });
