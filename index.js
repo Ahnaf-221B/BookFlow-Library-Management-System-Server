@@ -77,24 +77,43 @@ async function run() {
 			}
 		});
 
-		// app.patch("/books/:id", async (req, res) => {
-		// 	const { id } = req.params;
-		// 	const { quantity } = req.body;
-		// 	if (quantity < 0)
-		// 		return res.status(400).send("Quantity cannot be negative");
+		app.patch("/books/borrow/:id", async (req, res) => {
+			const id = req.params.id;
+			const { quantity, $push } = req.body;
+
+			if (quantity < 0) {
+				return res.status(400).send("Quantity cannot go below 0");
+			}
+
+			const result = await booksCollection.updateOne(
+				{ _id: new ObjectId(id) },
+				{
+					$set: { quantity },
+					$push: {
+						borrowed: $push.borrowed, // Array of borrowed book info
+					},
+				}
+			);
+
+			res.send(result);
+		});
+
+		// app.patch("/books/return/:id", async (req, res) => {
+		// 	const id = req.params.id;
+		// 	const { userEmail } = req.body;
+
 		// 	const result = await booksCollection.updateOne(
 		// 		{ _id: new ObjectId(id) },
-		// 		{ $set: { quantity } }
+		// 		{
+		// 			$inc: { quantity: 1 },
+		// 			$pull: {
+		// 				borrowed: { userEmail },
+		// 			},
+		// 		}
 		// 	);
-		// 	res.send(result);
-		// });
-		
-		// app.post("/borrowedBooks", async (req, res) => {
-		// 	const borrowData = req.body; // expect bookId, userId, name, email, returnDate, title, author, image
-		// 	const result = await booksCollection.insertOne(borrowData);
-		// 	res.send(result);
-		// });
 
+		// 	res.send(result);
+		// });
 		
 	
 		await client.db("admin").command({ ping: 1 });
