@@ -98,22 +98,22 @@ async function run() {
 			res.send(result);
 		});
 
-		// app.patch("/books/return/:id", async (req, res) => {
-		// 	const id = req.params.id;
-		// 	const { userEmail } = req.body;
+		app.patch("/books/return/:id", async (req, res) => {
+			const id = req.params.id;
+			const { userEmail } = req.body;
 
-		// 	const result = await booksCollection.updateOne(
-		// 		{ _id: new ObjectId(id) },
-		// 		{
-		// 			$inc: { quantity: 1 },
-		// 			$pull: {
-		// 				borrowed: { userEmail },
-		// 			},
-		// 		}
-		// 	);
+			const result = await booksCollection.updateOne(
+				{ _id: new ObjectId(id) },
+				{
+					$inc: { quantity: 1 },
+					$pull: {
+						borrowed: { userEmail },
+					},
+				}
+			);
 
-		// 	res.send(result);
-		// });
+			res.send(result);
+		});
 		
 	
 		await client.db("admin").command({ ping: 1 });
