@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "bookflow-library-mangement",
+  "private_key_id": "1a549da05c17fececc7021a4ec8e68ffbce37c1c",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCjU8hNuEIXLNDY\nymmFSHFRYtCxRsNE7nooh87ANln4jVFLW5pYyJDKkDRYnLzsB2SPeoUf7rv3jKnI\nhPj4acr8DfSM5Ptemc3J3q5ualomcTPJn+8PKeyAKCyeli+sL8spWkcAbw2oejw+\nmdWgSpVTN+SS5hrMEDJQAYbOx2Xi306FEdbpt8MmCVtAu8D6D3CnCSf4u/d+PHBH\nR21T/g1v8IChADD2tZKSFwJjRYJDyTuWx2GXey68ZzHQIT5q5p2wtYgRHYYudx7e\n7fKeJbMsm/bIK7nHS6u4YnhBVnXC5xYu9H3GIjbOqn2nBxuTzjcyDhMmBVX8yF1E\n7S2lIFF/AgMBAAECggEARwRorcanUi1l+EX3IQGxaDqH1PWYdbIeQt5ee3yGnYlR\nJmvDzsQTFUkjwb4Rda33P13+YbasW8T5lFuhaF6T6QpmYhc059sHvLXLce5jmaCS\nbKLSz2yizczqLeDPBNdZRvdetSUUssPHy06XsZWMnX1JschFMaL/RYOMawAP4NgX\nXHNv0xAu6owZcN+SZKDMlbdbKPygwBbmqo3F5hnQ/xjiYVIoUqN6hSsjTajtex/W\n2GPgnQLzU73htcCOtxaI41n1BxfjSGoWuUJc3XR+o6Jkeg4rl5BzxMuchCxfE5Hk\nZIT5ZN6mXpb6n+qXdj+XK8Nuatb2uZpIz7/8+foLgQKBgQDXSEsx6qjmikMIMrkn\nZPs3JMJ7+4pOZqWyOKarLU4gn+vx0R8CfXMSwSXa/qwV66pakNC2Bw3evhEEJ3Yp\n78lonRegINqLgyJuWQ+bbhuUHYNuBZzO3CSBgEBs8kWnT+gQVVxccK1v85Y3NS6h\n//zKMp3uP5J9oz+A6GKYNT31/wKBgQDCN+LfdPMBANk9StQoMvRQKSoHY6GEZZd7\nM6+JaqVZvAjyT+Uemf9lKR+KbfZsm9hEu/fthuY8tD4rk/VyOkAj3qDxi8W1g/4y\n9y+1QrjcFLSuU0FQ+7D6jN8Zsq0mSn1WJnszDic7qGnNHRsyaBcSUIgfxvHAM4sF\nqJo6ALCkgQKBgQDKlGbd8/k354coYcLFhUq4G0k/rfX5zLHDQXfkwF8yaAp4pNZP\nW4k7brGWn+uDPR4y1u7vOzgcEDKm/BM/ZzrZzGl87y139tAhkoETO8uL1zHkCDgE\nmDdp/Sui2WAeDx1KsWiWPBmYrVj/XnYhT2erRXJDzWKmA0YwoXyVyhQiNQKBgAag\nWYE+QDw8hyzsLKjidCt3/BMcdxpJTQ3LCaYqmVGidLuvtiWBI5GUAZt7fPjfqFVQ\nBHl6LMjNbYGXHryy+BVBN0SGfExhIH8kp+ALUrtPiYqZFJVqwPMLc2ExE29HA1e5\nIGLxjK0gZdu1roPdwUvCq6JJ612fZJLg2cI4284BAoGASru5rUnCZJzq10zKviaM\nxnkkjRkshz/H5lb+k2ikaBYTidERB8BeRZdg9iurfQ3cjeOhX3j1EJeiw2QMGJ4K\nx6jl40Fa2Db6RU2RjKEKZLats2SmimrXydiDsMXNZrBOxISEC3cGjTx1x9gWaenV\ngeVotqcWbUJOVp3tsTTFloo=\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@bookflow-library-mangement.iam.gserviceaccount.com",
+  "client_id": "100031479816550785144",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40bookflow-library-mangement.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

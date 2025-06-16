@@ -10,8 +10,38 @@ require("dotenv").config();
 
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.0kt3v1x.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`
 
+const admin = require("firebase-admin");
+
+const decoded = Buffer.from(process.env.FB_SERVICE_KEY, "base64").toString(
+	"utf-8"
+);
+const serviceAccount = JSON.parse(decoded);
 
 
+
+admin.initializeApp({
+	credential: admin.credential.cert(serviceAccount),
+});
+
+const verifyFirebaseToken = async (req, res, next) => {
+
+	const AuthHeader = req.headers?.authorization;
+
+	if (!AuthHeader || !AuthHeader.startsWith("Bearer ")) {
+		return res.status(401).send({ message: "unauthoirzed access" });
+	}
+	const token = AuthHeader.split(" ")[1];
+
+	try {
+		const decoded = await admin.auth().verifyIdToken(token);
+		console.log("decoded token ", decoded);
+		req.decoded = decoded;
+		next();
+	} catch (error) {
+		return res.status(401).send({ message: "unauthoirzed access" });
+	}
+	
+};
 
 const client = new MongoClient(uri, {
 	serverApi: {
@@ -24,10 +54,10 @@ const client = new MongoClient(uri, {
 async function run() {
 	try {
 
-		await client.connect();
+		// await client.connect();
         const booksCollection = client.db('library-management').collection('books')
 		
-		app.get("/books", async (req, res) => {
+		app.get("/books",verifyFirebaseToken, async (req, res) => {
 			const cursor = booksCollection.find();
 			const result = await cursor.toArray();
 			res.send(result);
